@@ -4,7 +4,7 @@ function fail(){
   if(!load||load.dataset.failed)return
   load.dataset.failed='1'
   load.classList.remove('gone')
-  load.innerHTML='<div><strong>这个浏览器暂时无法显示三维画面</strong><a href="./watch.html">播放合奏短片</a><a href="">重新加载</a></div>'
+  load.innerHTML='<div><strong>这个浏览器暂时无法显示三维画面</strong><a href="./watch.html?v=7d3dd1f2cd">播放合奏短片</a><a href="">重新加载</a></div>'
 }
 window.addEventListener('error',e=>{if(e.message&&!load.classList.contains('gone'))fail()})
 window.addEventListener('unhandledrejection',()=>{if(!load.classList.contains('gone'))fail()})
