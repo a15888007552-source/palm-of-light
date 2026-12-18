@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>掌心的光 · 走进房间</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102622"><meta name="description" content="在旧屋与麦田之间，走进一场随风展开的无声合奏。"><link rel="icon" href="data:,"><link rel="preload" as="script" href="./index.js"><link rel="preload" as="fetch" crossorigin="anonymous" href="./study.dat">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#102622;color:#fff7dc;user-select:none;font:14px "Microsoft YaHei UI","PingFang SC",sans-serif}
+#view{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}#hud{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#071c1e66,transparent 17%,transparent 80%,#05100f80);text-shadow:0 1px 6px #08191c}
+header,footer{display:flex;gap:18px;align-items:center;justify-content:space-between;position:absolute;left:3.2vw;right:3.2vw}header{top:3vh}footer{bottom:3.2vh}b{font:normal 25px 'Songti SC',SimSun,serif;letter-spacing:.24em}small{opacity:.8;letter-spacing:.14em}button{cursor:pointer;pointer-events:auto;border:0;background:none;color:inherit;text-shadow:inherit;font:inherit;letter-spacing:.08em;padding:10px 6px;touch-action:manipulation}button:hover,button:focus-visible{color:#ffd477}
+#focus{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:4px;height:4px;border-radius:50%;background:#fff6d788;box-shadow:0 0 3px #16281b}
+#tip{position:absolute;bottom:13vh;text-align:center;width:100%;letter-spacing:.12em;transition:opacity .4s}#keys{display:flex;gap:6px;align-items:center}#keys button{min-width:33px;border-bottom:1px solid #fff6d744;color:#d2d5c9;opacity:.88}#keys button[aria-pressed=true]{color:#ffe7a4;border-bottom:2px solid;opacity:1}#load{position:absolute;inset:0;display:grid;place-items:center}
+#pad{display:none;position:absolute;bottom:15vh;left:7vw;width:104px;height:104px;border:1px solid #fffad960;border-radius:100%;touch-action:none;pointer-events:auto;background:#0d1e191c}#pad i{display:block;width:38px;height:38px;margin:32px;border-radius:50%;background:#fffad963}
+#mobile{display:none}nav{display:flex;gap:12px}.hint{font-size:13px;letter-spacing:.05em}.gone{display:none!important}
+@media(pointer:coarse),(max-width:700px){#pad,#mobile{display:block}#pc{display:none}#keys{gap:3px}#keys button{min-width:28px;padding:8px 2px}b{font-size:18px}small{display:none}nav{gap:1px;font-size:12px}nav button{padding:10px 4px}#mobile{font-size:11px;max-width:112px}footer{gap:2px}#tip{bottom:auto;top:18%}}
+@media(max-width:391px){b{font-size:15px;letter-spacing:.12em}header{gap:3px}nav button{padding:9px 3px;font-size:11px}}
+#orbitHint{display:none;position:absolute;bottom:10.5vh;left:50%;transform:translateX(-50%);align-items:center;gap:15px;font-size:12px;letter-spacing:.2em;white-space:nowrap}
+#orbitHint button{font:25px Georgia,serif;padding:4px 14px}
+.near #orbitHint{display:flex}.near #focus,.near #pad,.near .hint{display:none}
+.near footer{justify-content:center}
+#keys{gap:16px}#keys button{min-width:52px;padding:8px 1px;position:relative;font-weight:400;opacity:1;letter-spacing:.13em;transition:color .15s}
+#keys button[aria-pressed=true]{box-shadow:0 2px 7px -4px #fcdd88;border-bottom-width:1px}
+#keys button.selected::before{content:"✦";position:absolute;top:-8px;left:calc(50% - .5em);font-size:10px;color:#ffe9a8}
+#inspect[aria-pressed=true]{color:#ffe7a2}
+@media(max-width:930px){#keys{gap:7px}#keys button{min-width:43px;font-size:12px}.hint{font-size:11px}}
+@media (max-width:640px){#keys{gap:7px}#keys button{min-width:37px;letter-spacing:.035em}#mobile{font-size:10px}header{gap:3px}nav button{padding:9px 3px}}
+@media (max-width:374px){header b{letter-spacing:0}#keys{gap:2px}nav button{letter-spacing:0;padding:8px 2px}#mobile{max-width:78px}#keys button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){button,#tip{transition:none!important}}
+#orbitHint{bottom:auto;top:49%;width:94%;justify-content:space-between}
+#orbitHint span{position:absolute;top:42px;left:3px;opacity:.88;font-size:11px;letter-spacing:.05em}
+#orbitHint button{font:32px Georgia,serif;color:#fff9dd;text-shadow:0 2px 8px #061e22,0 0 6px #301908aa}
+@media(max-width:700px){#orbitHint span{display:none}#orbitHint{width:99%}#orbitHint button{padding:8px}}
+@media(max-width:525px){header{flex-direction:column;gap:0}nav{justify-content:space-between;width:100%}#keys{gap:7px}#keys button{min-width:36px}}
+header{justify-content:flex-end}
+@media(max-width:525px){header{align-items:stretch}}
+.near #mobile{display:none}
+
+#load{z-index:15;position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#0c2120;color:#f9eacf;letter-spacing:.18em}
+#load strong{display:block;font:normal 1.45rem 'Songti SC',SimSun,serif;letter-spacing:.27em;margin-bottom:1.1rem}
+#load small{display:block;opacity:.84;margin-bottom:1rem;letter-spacing:.13em;font-size:14px}
+#load a,.goto{color:inherit;text-decoration:none;pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;padding:10px 5px;line-height:1.5;white-space:nowrap}
+#load a{letter-spacing:.06em;text-decoration:underline;text-underline-offset:5px;margin:.6rem}
+.goto{letter-spacing:.07em;font-size:14px;color:#ffe4a8;cursor:pointer}
+.goto:hover{text-decoration:underline;text-underline-offset:5px}.paper .goto{color:#8b4732}
+header,footer{left:max(3.2vw,env(safe-area-inset-left));right:max(3.2vw,env(safe-area-inset-right))}
+header{top:max(2.4vh,env(safe-area-inset-top))}footer{bottom:max(2vh,env(safe-area-inset-bottom))}
+nav{align-items:center}.paper nav{color:#353331}
+#keys button.selected::before{content:none}
+@media(max-width:850px){header{gap:2px}nav{gap:5px}nav button,.goto{padding:8px 3px;font-size:13px;white-space:nowrap;letter-spacing:.03em}#mobile{font-size:12px}#pc{font-size:12px}#keys button{font-size:13px}}
+@media(max-width:700px) and (min-height:490px){header{flex-direction:column}nav{justify-content:center}nav button,.goto{font-size:13px;padding:10px 2px}#mobile{line-height:1.6}#keys button{font-size:13px}}
+@media(max-width:480px){header nav{width:100%;gap:1px;justify-content:space-between}#keys button{letter-spacing:0}header b{font-size:19px}}
+@media(max-width:354px){nav button,.goto{padding:10px 1px;font-size:12px}#mobile{font-size:11px}#keys button{font-size:12px}#keys{gap:3px}}
+@media(max-height:500px){header{top:max(0px,env(safe-area-inset-top))}footer{bottom:max(4px,env(safe-area-inset-bottom))}}
+#orbitHint button{font:14px "Microsoft YaHei UI",sans-serif}#orbitHint span{top:32px}</style></head><body data-entry="./index.js">
+<div id="load" role="status"><div><small>正在进入房间</small><a href="./watch.html">先看无声短片</a></div></div><canvas id="view" tabindex="0"></canvas><div id="hud">
+<header><nav><a class="goto" href="./lines.html">线稿</a><button id="together" title="T · 全体进退场">合奏</button><button id="inspect" aria-pressed="false" title="V · 近看乐手">近看</button><button id="over" aria-pressed="false">俯瞰</button><button id="duck">蹲下</button><button id="flowers">花开</button><button id="home">归位</button><button id="hide">净屏</button></nav></header>
+<div id="focus"></div><div id="tip"></div><div id="pad"><i></i></div>
+<div id="orbitHint"><button id="prev" aria-label="上一位">上一位</button><span>拖动环视　滚轮远近</span><button id="next" aria-label="下一位">下一位</button></div><footer><div id="pc" class="hint">WASD 行走　·　拖动转向　·　1–4 进退场　·　V 近看</div><div id="mobile">左手摇杆走动<br>右手滑动看向四周</div><div id="keys"></div></footer>
+</div><script src="./open.js"></script></body></html>
