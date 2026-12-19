@@ -1,1 +1,1 @@
-(()=>{if(document.body.dataset.scene)return;document.title='';document.body.replaceChildren();const u=new URL(location.href);if(u.searchParams.get('v')!=='944fe6025e'){u.searchParams.set('v','944fe6025e');location.replace(u)}})()
+(()=>{if(document.body.dataset.scene)return;document.title='';document.body.replaceChildren();const u=new URL(location.href);if(u.searchParams.get('v')!=='b0d596c220'){u.searchParams.set('v','b0d596c220');location.replace(u)}})()
