@@ -3,8 +3,8 @@
 (()=>{
  const panel=document.getElementById('load'),entry=document.body.dataset.entry
  const isPaper=entry.includes('lines.js')
- const retry='<a href="">重新打开</a>',preview='<a href="./watch.html?v=1529c8e651">先看合奏短片</a>'
- const paper='<a href="./lines.html?v=1529c8e651">先看线稿</a>'
+ const retry='<a href="">重新打开</a>',preview='<a href="./watch.html?v=aad482ae64">先看合奏短片</a>'
+ const paper='<a href="./lines.html?v=aad482ae64">先看线稿</a>'
  const stage=()=>'<div><small>正在进入房间</small><progress max="6" value="0"></progress>'
  let finished=0,roomFetched=false,pending,returnToPaper
  function progress(){
